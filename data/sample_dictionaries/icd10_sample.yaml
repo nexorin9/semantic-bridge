@@ -1,0 +1,87 @@
+# ICD-10 国际疾病分类编码示例字典
+# 用于 HIS/电子病历系统中的疾病诊断编码标准化
+
+icd10_sample:
+  - code: "A00.1"
+    name: "霍乱（由埃尔托生物型霍乱弧菌引起）"
+    aliases:
+      - "埃尔托霍乱"
+      - "副霍乱"
+    category: "传染病"
+    standard_system: "国家卫健委ICD-10"
+
+  - code: "B20.9"
+    name: "人类免疫缺陷病毒疾病（HIV），未明"
+    aliases:
+      - "HIV感染"
+      - "艾滋病（无症状期）"
+    category: "传染病"
+    standard_system: "国家卫健委ICD-10"
+
+  - code: "E11.9"
+    name: "2型糖尿病，无并发症"
+    aliases:
+      - "2型糖尿病"
+      - "非胰岛素依赖型糖尿病"
+      - "NIDDM"
+    category: "内分泌疾病"
+    standard_system: "国家卫健委ICD-10"
+
+  - code: "I50.9"
+    name: "心力衰竭，未明"
+    aliases:
+      - "心衰"
+      - "充血性心力衰竭"
+      - "CHF"
+    category: "循环系统疾病"
+    standard_system: "国家卫健委ICD-10"
+
+  - code: "J18.9"
+    name: "肺炎，未明"
+    aliases:
+      - "肺部感染"
+      - "下呼吸道感染"
+    category: "呼吸系统疾病"
+    standard_system: "国家卫健委ICD-10"
+
+  - code: "K29.5"
+    name: "慢性胃炎"
+    aliases:
+      - "慢性浅表性胃炎"
+      - "慢性萎缩性胃炎"
+    category: "消化系统疾病"
+    standard_system: "国家卫健委ICD-10"
+
+  - code: "N18.9"
+    name: "慢性肾脏病，未明"
+    aliases:
+      - "慢性肾功能不全"
+      - "CKD"
+    category: "泌尿系统疾病"
+    standard_system: "国家卫健委ICD-10"
+
+  - code: "I10"
+    name: "原发性高血压"
+    aliases:
+      - "高血压病"
+      - "高血压"
+      - "EH"
+    category: "循环系统疾病"
+    standard_system: "国家卫健委ICD-10"
+
+  - code: "J45.9"
+    name: "哮喘，未明"
+    aliases:
+      - "支气管哮喘"
+      - "哮喘病"
+    category: "呼吸系统疾病"
+    standard_system: "国家卫健委ICD-10"
+
+  - code: "M54.5"
+    name: "腰背痛"
+    aliases:
+      - "腰痛"
+      - "腰椎痛"
+      - "下背痛"
+    category: "肌肉骨骼疾病"
+    standard_system: "国家卫健委ICD-10"

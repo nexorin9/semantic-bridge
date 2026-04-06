@@ -1,0 +1,86 @@
+# 院内自定义码示例字典
+# 用于院内手术分级、护理级别、床位类型等特殊编码
+
+hospital_custom_sample:
+  - code: "OP001"
+    name: "一级手术"
+    aliases:
+      - "小手术"
+      - "门诊手术"
+      - "局部麻醉手术"
+    category: "手术分级"
+    standard_system: "院内手术分级目录"
+
+  - code: "OP002"
+    name: "二级手术"
+    aliases:
+      - "中等手术"
+      - "腹腔镜手术"
+    category: "手术分级"
+    standard_system: "院内手术分级目录"
+
+  - code: "OP003"
+    name: "三级手术"
+    aliases:
+      - "大型手术"
+      - "全身麻醉手术"
+    category: "手术分级"
+    standard_system: "院内手术分级目录"
+
+  - code: "OP004"
+    name: "四级手术"
+    aliases:
+      - "特大手术"
+      - "器官移植"
+      - "介入手术"
+    category: "手术分级"
+    standard_system: "院内手术分级目录"
+
+  - code: "NS001"
+    name: "特级护理"
+    aliases:
+      - "ICU护理"
+      - "重症护理"
+      - "特别护理"
+    category: "护理级别"
+    standard_system: "院内护理级别目录"
+
+  - code: "NS002"
+    name: "一级护理"
+    aliases:
+      - "I级护理"
+      - "疾病护理"
+    category: "护理级别"
+    standard_system: "院内护理级别目录"
+
+  - code: "NS003"
+    name: "二级护理"
+    aliases:
+      - "II级护理"
+      - "常规护理"
+    category: "护理级别"
+    standard_system: "院内护理级别目录"
+
+  - code: "NS004"
+    name: "三级护理"
+    aliases:
+      - "III级护理"
+      - "自我护理"
+    category: "护理级别"
+    standard_system: "院内护理级别目录"
+
+  - code: "BD001"
+    name: "普通病床"
+    aliases:
+      - "标准病床"
+      - "内科病床"
+    category: "床位类型"
+    standard_system: "院内床位类型目录"
+
+  - code: "BD002"
+    name: "单人病房"
+    aliases:
+      - "单间"
+      - "VIP病房"
+    category: "床位类型"
+    standard_system: "院内床位类型目录"

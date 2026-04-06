@@ -1,0 +1,66 @@
+# 医保药品编码示例字典
+# 用于医保对账、费用审核时的药品名称标准化
+
+medical_insurance_sample:
+  - code: "甲类001"
+    name: "阿司匹林肠溶片"
+    aliases:
+      - "拜阿司匹灵"
+      - "乙酰水杨酸肠溶片"
+    category: "解热镇痛抗炎药"
+    standard_system: "国家医保药品目录"
+
+  - code: "甲类002"
+    name: "青霉素钠注射剂"
+    aliases:
+      - "青霉素G"
+      - "苄青霉素"
+    category: "抗生素"
+    standard_system: "国家医保药品目录"
+
+  - code: "乙类001"
+    name: "阿托伐他汀钙片"
+    aliases:
+      - "立普妥"
+      - "阿托他汀"
+    category: "调脂药"
+    standard_system: "国家医保药品目录"
+
+  - code: "乙类002"
+    name: "盐酸二甲双胍片"
+    aliases:
+      - "格华止"
+      - "二甲双胍"
+    category: "降糖药"
+    standard_system: "国家医保药品目录"
+
+  - code: "乙类003"
+    name: "奥美拉唑肠溶胶囊"
+    aliases:
+      - "洛赛克"
+      - "奥美拉唑"
+    category: "消化系统药"
+    standard_system: "国家医保药品目录"
+
+  - code: "乙类004"
+    name: "氯吡格雷片"
+    aliases:
+      - "波立维"
+      - "硫酸氯吡格雷片"
+    category: "抗血小板药"
+    standard_system: "国家医保药品目录"
+
+  - code: "乙类005"
+    name: "硝苯地平控释片"
+    aliases:
+      - "拜新同"
+      - "硝苯地平缓释片"
+    category: "钙通道阻滞剂"
+    standard_system: "国家医保药品目录"
+
+  - code: "丙类001"
+    name: "重组人血小板生成素注射液"
+    aliases:
+      - "特比澳"
+    category: "血液系统用药"
+    standard_system: "国家医保药品目录"

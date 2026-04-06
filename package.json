@@ -1,0 +1,35 @@
+{
+  "name": "semantic-bridge",
+  "version": "1.0.0",
+  "description": "Semantic Bridge 是一个用于医疗机构语义互操作的中间层系统。它在 HIS/LIS/医保/电子病历系统之间构建语义解析桥梁，将各系统的缩写、ICD/医保编码、检验码等标准化为统一概念命名，支持跨系统数据对齐、台账比对和监管上报。",
+  "main": "index.js",
+  "bin": {
+    "semantic-bridge": "./cli/index.ts"
+  },
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "cli": "ts-node cli/index.ts",
+    "build": "tsc"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.5.2",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.2"
+  },
+  "dependencies": {
+    "axios": "^1.14.0",
+    "chalk": "^5.6.2",
+    "commander": "^14.0.3",
+    "cors": "^2.8.6",
+    "express": "^5.2.1"
+  }
+}

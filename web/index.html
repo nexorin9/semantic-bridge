@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>语义桥接 - 医疗机构术语互操作平台</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --secondary: #64748b;
+      --success: #16a34a;
+      --warning: #ca8a04;
+      --danger: #dc2626;
+      --bg-light: #f8fafc;
+      --bg-card: #ffffff;
+      --border: #e2e8f0;
+      --text-primary: #1e293b;
+      --text-secondary: #64748b;
+      --shadow: 0 1px 3px rgba(0,0,0,0.1);
+      --shadow-lg: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: var(--bg-light);
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .header p {
+      opacity: 0.9;
+      font-size: 0.95rem;
+    }
+
+    .header .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      margin-top: 0.5rem;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.5rem;
+    }
+
+    /* Section */
+    .section {
+      background: var(--bg-card);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 2px solid var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-title::before {
+      content: '';
+      width: 4px;
+      height: 20px;
+      background: var(--primary);
+      border-radius: 2px;
+    }
+
+    /* Form */
+    .mapping-form {
+      display: grid;
+      grid-template-columns: 1fr 160px 160px auto;
+      gap: 1rem;
+      align-items: end;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .form-group label {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .form-group input,
+    .form-group select {
+      padding: 0.625rem 0.875rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      background: white;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+    }
+
+    .btn {
+      padding: 0.625rem 1.25rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-primary:disabled {
+      background: var(--secondary);
+      cursor: not-allowed;
+    }
+
+    /* Results Area */
+    .results-area {
+      min-height: 120px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-content: flex-start;
+    }
+
+    .result-card {
+      background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      min-width: 280px;
+      flex: 1;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-card .mapping-path {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .result-card .source-term {
+      background: var(--primary);
+      color: white;
+      padding: 0.25rem 0.625rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .result-card .arrow {
+      color: var(--secondary);
+      font-size: 1.2rem;
+    }
+
+    .result-card .target-term {
+      background: var(--success);
+      color: white;
+      padding: 0.25rem 0.625rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .result-card .meta {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .result-card .confidence {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .result-card .confidence.high { color: var(--success); }
+    .result-card .confidence.medium { color: var(--warning); }
+    .result-card .confidence.low { color: var(--danger); }
+
+    .result-card .mapping-type {
+      background: var(--bg-light);
+      padding: 0.125rem 0.5rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    .no-results {
+      width: 100%;
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-secondary);
+    }
+
+    .no-results .icon {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      opacity: 0.5;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 0.25rem;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 1rem;
+      overflow-x: auto;
+    }
+
+    .tab {
+      padding: 0.75rem 1.25rem;
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .tab:hover {
+      color: var(--primary);
+    }
+
+    .tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* Dictionary List */
+    .dict-list {
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .dict-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem;
+      border-bottom: 1px solid var(--border);
+      gap: 1rem;
+    }
+
+    .dict-item:last-child {
+      border-bottom: none;
+    }
+
+    .dict-item .code {
+      font-family: 'Monaco', 'Menlo', monospace;
+      font-size: 0.85rem;
+      color: var(--primary);
+      background: rgba(37,99,235,0.08);
+      padding: 0.125rem 0.5rem;
+      border-radius: 4px;
+    }
+
+    .dict-item .name {
+      flex: 1;
+      font-size: 0.9rem;
+    }
+
+    .dict-item .aliases {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .dict-search {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .dict-search input {
+      flex: 1;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+
+    .dict-search input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    /* Stats Pie Chart */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .pie-chart-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .pie-chart {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      position: relative;
+      background: conic-gradient(
+        var(--success) 0deg 180deg,
+        var(--warning) 180deg 252deg,
+        var(--secondary) 252deg 360deg
+      );
+    }
+
+    .pie-chart::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 100px;
+      height: 100px;
+      background: var(--bg-card);
+      border-radius: 50%;
+    }
+
+    .pie-legend {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .pie-legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+    }
+
+    .pie-legend-item .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .stats-details {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .stats-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.75rem;
+      background: var(--bg-light);
+      border-radius: 8px;
+    }
+
+    .stats-item .label {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .stats-item .value {
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .stats-item .value.highlight {
+      color: var(--primary);
+    }
+
+    /* Loading Spinner */
+    .spinner {
+      width: 24px;
+      height: 24px;
+      border: 3px solid var(--border);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .loading-overlay {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      padding: 2rem;
+      color: var(--text-secondary);
+    }
+
+    /* Error Message */
+    .error-msg {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: var(--danger);
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .mapping-form {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .header h1 {
+        font-size: 1.4rem;
+      }
+
+      .tabs {
+        flex-wrap: nowrap;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .result-card {
+        min-width: 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 1rem;
+      }
+
+      .section {
+        padding: 1rem;
+      }
+
+      .pie-chart {
+        width: 140px;
+        height: 140px;
+      }
+
+      .pie-chart::after {
+        width: 80px;
+        height: 80px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <h1>语义桥接平台</h1>
+    <p>医疗机构术语互操作中间层 — HIS / LIS / 医保 / 电子病历 系统语义对齐</p>
+    <span class="badge">v0.1.0</span>
+  </header>
+
+  <main class="container">
+    <!-- Mapping Section -->
+    <section class="section">
+      <h2 class="section-title">术语映射</h2>
+      <form class="mapping-form" id="mappingForm">
+        <div class="form-group">
+          <label for="termInput">输入术语</label>
+          <input type="text" id="termInput" placeholder="如：心力衰竭、心衰、I50.9" required>
+        </div>
+        <div class="form-group">
+          <label for="sourceSelect">源系统</label>
+          <select id="sourceSelect">
+            <option value="icd10">ICD-10</option>
+            <option value="medical_insurance">医保编码</option>
+            <option value="lis">LIS检验码</option>
+            <option value="hospital_custom">院内自定义</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="targetSelect">目标系统</label>
+          <select id="targetSelect">
+            <option value="nhc_standard">卫健委标准</option>
+            <option value="his_billing">HIS计费</option>
+            <option value="hospital_drug">院内药品</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary" id="mapBtn">映射</button>
+      </form>
+
+      <div class="results-area" id="resultsArea">
+        <div class="no-results">
+          <div class="icon">🔍</div>
+          <p>输入术语并选择系统后，点击「映射」查看结果</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dictionary Management Section -->
+    <section class="section">
+      <h2 class="section-title">字典管理</h2>
+
+      <div class="tabs">
+        <button class="tab active" data-tab="tab-icd10">ICD-10 编码</button>
+        <button class="tab" data-tab="tab-medical">医保编码</button>
+        <button class="tab" data-tab="tab-lis">LIS 检验码</button>
+        <button class="tab" data-tab="tab-custom">院内自定义</button>
+      </div>
+
+      <div class="dict-search">
+        <input type="text" id="dictSearchInput" placeholder="搜索术语...">
+        <button class="btn btn-primary" id="dictSearchBtn">搜索</button>
+      </div>
+
+      <div id="tab-icd10" class="tab-content active">
+        <div class="dict-list" id="dictList-icd10">
+          <div class="loading-overlay">
+            <div class="spinner"></div>
+            <span>加载中...</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-medical" class="tab-content">
+        <div class="dict-list" id="dictList-medical">
+          <div class="loading-overlay">
+            <div class="spinner"></div>
+            <span>加载中...</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-lis" class="tab-content">
+        <div class="dict-list" id="dictList-lis">
+          <div class="loading-overlay">
+            <div class="spinner"></div>
+            <span>加载中...</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-custom" class="tab-content">
+        <div class="dict-list" id="dictList-custom">
+          <div class="loading-overlay">
+            <div class="spinner"></div>
+            <span>加载中...</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="section">
+      <h2 class="section-title">映射统计</h2>
+      <div class="stats-grid">
+        <div class="pie-chart-container">
+          <div class="pie-chart" id="pieChart"></div>
+          <div class="pie-legend">
+            <div class="pie-legend-item">
+              <span class="dot" style="background: var(--success)"></span>
+              <span>精确匹配</span>
+            </div>
+            <div class="pie-legend-item">
+              <span class="dot" style="background: var(--warning)"></span>
+              <span>模糊匹配</span>
+            </div>
+            <div class="pie-legend-item">
+              <span class="dot" style="background: var(--secondary)"></span>
+              <span>未匹配</span>
+            </div>
+          </div>
+        </div>
+        <div class="stats-details" id="statsDetails">
+          <div class="stats-item">
+            <span class="label">映射规则总数</span>
+            <span class="value highlight" id="statTotal">-</span>
+          </div>
+          <div class="stats-item">
+            <span class="label">精确匹配率</span>
+            <span class="value" id="statExact">-</span>
+          </div>
+          <div class="stats-item">
+            <span class="label">模糊匹配率</span>
+            <span class="value" id="statFuzzy">-</span>
+          </div>
+          <div class="stats-item">
+            <span class="label">支持系统数</span>
+            <span class="value" id="statSystems">-</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Semantic Bridge — 医疗机构语义互操作中间层</p>
+    <p style="margin-top: 0.25rem; opacity: 0.7;">技术栈: Python + TypeScript/Node.js</p>
+  </footer>
+
+  <script src="static/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+[project]
+name = "semantic-bridge"
+version = "0.1.0"
+description = "医疗机构语义互操作中间层 — 在 HIS/LIS/医保/电子病历系统之间构建语义解析中间层"
+authors = [
+    {name = "Semantic Bridge Team"}
+]
+requires-python = ">=3.9"
+dependencies = [
+    "pyyaml>=6.0",
+    "ruamel.yaml>=0.18",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py39"

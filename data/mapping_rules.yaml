@@ -1,0 +1,273 @@
+# 语义桥接映射规则示例
+# 用于 HIS/LIS/医保/电子病历系统之间的术语映射
+#
+# 规则类型 (rule_type):
+#   - exact: 精确匹配
+#   - fuzzy: 模糊匹配（相似度）
+#   - prefix: 前缀匹配
+#   - suffix: 后缀匹配
+#   - contains: 包含匹配
+#   - regex: 正则表达式匹配
+#   - chain: 链式多步映射（通过 metadata.steps 定义）
+
+mappings:
+  # =========================================================
+  # ICD-10 映射规则：疾病诊断编码 → 国家卫健委标准术语
+  # =========================================================
+
+  - source: "I50.9"
+    target: "心力衰竭，未明"
+    rule_type: "exact"
+    confidence: 1.0
+    source_system: "icd10"
+    target_system: "nhc_standard"
+    metadata:
+      description: "ICD-10 I50.9 心力衰竭精确映射"
+      category: "循环系统"
+
+  - source: "E11.9"
+    target: "2型糖尿病，无并发症"
+    rule_type: "exact"
+    confidence: 1.0
+    source_system: "icd10"
+    target_system: "nhc_standard"
+    metadata:
+      description: "ICD-10 E11.9 2型糖尿病精确映射"
+      category: "内分泌疾病"
+
+  - source: "I10"
+    target: "原发性高血压"
+    rule_type: "exact"
+    confidence: 1.0
+    source_system: "icd10"
+    target_system: "nhc_standard"
+    metadata:
+      description: "ICD-10 I10 原发性高血压精确映射"
+      category: "循环系统"
+
+  - source: "心衰"
+    target: "心力衰竭，未明"
+    rule_type: "fuzzy"
+    confidence: 0.85
+    source_system: "icd10"
+    target_system: "nhc_standard"
+    metadata:
+      description: "心衰 → 心力衰竭（ICD-10别名模糊匹配）"
+      category: "循环系统"
+
+  - source: "HIV"
+    target: "人类免疫缺陷病毒疾病（HIV），未明"
+    rule_type: "exact"
+    confidence: 1.0
+    source_system: "icd10"
+    target_system: "nhc_standard"
+    metadata:
+      description: "HIV → 人类免疫缺陷病毒疾病（ICD-10别名精确匹配）"
+      category: "传染病"
+
+  # =========================================================
+  # 医保药品编码映射规则：医保编码 → 院内药品目录
+  # =========================================================
+
+  - source: "甲类001"
+    target: "阿司匹林肠溶片"
+    rule_type: "exact"
+    confidence: 1.0
+    source_system: "medical_insurance"
+    target_system: "hospital_drug"
+    metadata:
+      description: "甲类医保药品 阿司匹林肠溶片 精确映射"
+      category: "解热镇痛抗炎药"
+
+  - source: "乙类002"
+    target: "盐酸二甲双胍片"
+    rule_type: "exact"
+    confidence: 1.0
+    source_system: "medical_insurance"
+    target_system: "hospital_drug"
+    metadata:
+      description: "乙类医保药品 盐酸二甲双胍片 精确映射"
+      category: "降糖药"
+
+  - source: "乙类003"
+    target: "奥美拉唑肠溶胶囊"
+    rule_type: "exact"
+    confidence: 1.0
+    source_system: "medical_insurance"
+    target_system: "hospital_drug"
+    metadata:
+      description: "乙类医保药品 奥美拉唑肠溶胶囊 精确映射"
+      category: "消化系统药"
+
+  - source: "拜阿司匹灵"
+    target: "阿司匹林肠溶片"
+    rule_type: "exact"
+    confidence: 0.95
+    source_system: "medical_insurance"
+    target_system: "hospital_drug"
+    metadata:
+      description: "阿司匹林别名精确映射"
+      category: "解热镇痛抗炎药"
+
+  # =========================================================
+  # LIS 检验码映射规则：LIS检验码 → HIS计费项目
+  # =========================================================
+
+  - source: "LIS001"
+    target: "谷丙转氨酶（ALT）检测"
+    rule_type: "exact"
+    confidence: 1.0
+    source_system: "lis"
+    target_system: "his_billing"
+    metadata:
+      description: "LIS001 谷丙转氨酶 → HIS计费项"
+      category: "肝功能检查"
+
+  - source: "LIS002"
+    target: "谷草转氨酶（AST）检测"
+    rule_type: "exact"
+    confidence: 1.0
+    source_system: "lis"
+    target_system: "his_billing"
+    metadata:
+      description: "LIS002 谷草转氨酶 → HIS计费项"
+      category: "肝功能检查"
+
+  - source: "LIS003"
+    target: "空腹血糖（GLU）检测"
+    rule_type: "exact"
+    confidence: 1.0
+    source_system: "lis"
+    target_system: "his_billing"
+    metadata:
+      description: "LIS003 空腹血糖 → HIS计费项"
+      category: "糖代谢检查"
+
+  - source: "ALT"
+    target: "谷丙转氨酶（ALT）检测"
+    rule_type: "fuzzy"
+    confidence: 0.9
+    source_system: "lis"
+    target_system: "his_billing"
+    metadata:
+      description: "LIS英文缩写 ALT → 标准名称"
+      category: "肝功能检查"
+
+  - source: "血糖"
+    target: "空腹血糖（GLU）检测"
+    rule_type: "fuzzy"
+    confidence: 0.88
+    source_system: "lis"
+    target_system: "his_billing"
+    metadata:
+      description: "血糖 → 空腹血糖（HIS计费模糊匹配）"
+      category: "糖代谢检查"
+
+  # =========================================================
+  # 院内自定义码映射规则：手术分级、护理级别 → 标准化
+  # =========================================================
+
+  - source: "OP001"
+    target: "一级手术"
+    rule_type: "exact"
+    confidence: 1.0
+    source_system: "hospital_custom"
+    target_system: "nhc_standard"
+    metadata:
+      description: "院内手术码 OP001 → 一级手术"
+      category: "手术分级"
+
+  - source: "NS001"
+    target: "特级护理"
+    rule_type: "exact"
+    confidence: 1.0
+    source_system: "hospital_custom"
+    target_system: "nhc_standard"
+    metadata:
+      description: "院内护理码 NS001 → 特级护理"
+      category: "护理级别"
+
+  # =========================================================
+  # 链式映射示例：缩写到标准术语的多步转换
+  # =========================================================
+
+  - source: "心衰"
+    target: "心力衰竭，未明"
+    rule_type: "chain"
+    confidence: 0.8
+    source_system: "clinical_note"
+    target_system: "nhc_standard"
+    metadata:
+      description: "临床缩写 心衰 → 心力衰竭 → 标准ICD-10术语"
+      category: "循环系统"
+      steps:
+        - source: "心衰"
+          target: "心力衰竭"
+          rule_type: "fuzzy"
+          confidence: 0.9
+        - source: "心力衰竭"
+          target: "心力衰竭，未明"
+          rule_type: "exact"
+          confidence: 0.95
+
+  - source: "CHF"
+    target: "心力衰竭，未明"
+    rule_type: "chain"
+    confidence: 0.75
+    source_system: "clinical_note"
+    target_system: "nhc_standard"
+    metadata:
+      description: "英文缩写 CHF → 充血性心力衰竭 → 标准ICD-10术语"
+      category: "循环系统"
+      steps:
+        - source: "CHF"
+          target: "充血性心力衰竭"
+          rule_type: "exact"
+          confidence: 0.9
+        - source: "充血性心力衰竭"
+          target: "心力衰竭，未明"
+          rule_type: "exact"
+          confidence: 0.9
+
+  - source: "二甲双胍"
+    target: "盐酸二甲双胍片"
+    rule_type: "chain"
+    confidence: 0.82
+    source_system: "clinical_note"
+    target_system: "hospital_drug"
+    metadata:
+      description: "药品缩写 二甲双胍 → 二甲双胍 → 盐酸二甲双胍片"
+      category: "降糖药"
+      steps:
+        - source: "二甲双胍"
+          target: "二甲双胍"
+          rule_type: "fuzzy"
+          confidence: 0.9
+        - source: "二甲双胍"
+          target: "盐酸二甲双胍片"
+          rule_type: "exact"
+          confidence: 0.95
+
+  # =========================================================
+  # 正则映射示例：编码格式自动提取与映射
+  # =========================================================
+
+  - source: "ICD:(.+)"
+    target: "ICD-10:$1"
+    rule_type: "regex"
+    confidence: 0.95
+    source_system: "clinical_note"
+    target_system: "icd10"
+    metadata:
+      description: "临床备注格式 ICD:XXX → 标准ICD-10编码格式"
+      category: "疾病编码"
+
+  - source: "医保:(.+)"
+    target: "医保药品编码:$1"
+    rule_type: "regex"
+    confidence: 0.95
+    source_system: "clinical_note"
+    target_system: "medical_insurance"
+    metadata:
+      description: "临床备注格式 医保:XXX → 标准医保编码格式"
+      category: "药品编码"

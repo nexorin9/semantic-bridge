@@ -1,0 +1,87 @@
+# LIS 检验码示例字典
+# 用于检验系统（LIS）与 HIS 计费系统的检验项目对照
+
+lis_sample:
+  - code: "LIS001"
+    name: "谷丙转氨酶（ALT）"
+    aliases:
+      - "丙氨酸氨基转移酶"
+      - "ALT"
+      - "GPT"
+    category: "肝功能"
+    standard_system: "LIS检验项目目录"
+
+  - code: "LIS002"
+    name: "谷草转氨酶（AST）"
+    aliases:
+      - "天门冬氨酸氨基转移酶"
+      - "AST"
+      - "GOT"
+    category: "肝功能"
+    standard_system: "LIS检验项目目录"
+
+  - code: "LIS003"
+    name: "空腹血糖（GLU）"
+    aliases:
+      - "血糖"
+      - "GLU"
+      - "空腹血清葡萄糖"
+    category: "糖代谢"
+    standard_system: "LIS检验项目目录"
+
+  - code: "LIS004"
+    name: "糖化血红蛋白（HbA1c）"
+    aliases:
+      - "糖化血红蛋白A1c"
+      - "HbA1c"
+    category: "糖代谢"
+    standard_system: "LIS检验项目目录"
+
+  - code: "LIS005"
+    name: "血清肌酐（Cr）"
+    aliases:
+      - "肌酐"
+      - "Creatinine"
+      - "血肌酐"
+    category: "肾功能"
+    standard_system: "LIS检验项目目录"
+
+  - code: "LIS006"
+    name: "尿素氮（BUN）"
+    aliases:
+      - "血尿素氮"
+      - "UREA"
+    category: "肾功能"
+    standard_system: "LIS检验项目目录"
+
+  - code: "LIS007"
+    name: "总胆固醇（TC）"
+    aliases:
+      - "胆固醇"
+      - "Total Chol"
+    category: "血脂"
+    standard_system: "LIS检验项目目录"
+
+  - code: "LIS008"
+    name: "甘油三酯（TG）"
+    aliases:
+      - "Triglyceride"
+      - "中性脂肪"
+    category: "血脂"
+    standard_system: "LIS检验项目目录"
+
+  - code: "LIS009"
+    name: "白细胞计数（WBC）"
+    aliases:
+      - " Leukocyte"
+      - "白血球"
+    category: "血常规"
+    standard_system: "LIS检验项目目录"
+
+  - code: "LIS010"
+    name: "血红蛋白（Hb）"
+    aliases:
+      - "血色素"
+      - "Hemoglobin"
+    category: "血常规"
+    standard_system: "LIS检验项目目录"
